@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: url('https://s7ap1.scene7.com/is/image/aia/AIAGettyImages-1333748557-1?qlt=85&wid=1600&ts=1677554836244&dpr=off');
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    .container {
+      width: 350px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 { color: #333; }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #2575fc;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #6a11cb; }
+    .link { margin-top: 10px; font-size: 14px; }
+    .link a { color: #2575fc; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container" id="registerBox">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username">
+    <input type="password" id="regPass" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <p id="regError" style="color:red;"></p>
+    <div class="link">Already registered? <a href="#" onclick="toggleBox()">Login</a></div>
+  </div>
+
+  <div class="container" id="loginBox" style="display:none;">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginError" style="color:red;"></p>
+    <div class="link">No account? <a href="#" onclick="toggleBox()">Register</a></div>
+  </div>
+
+  <script>
+    function toggleBox(){
+      document.getElementById("registerBox").style.display =
+        document.getElementById("registerBox").style.display === "none" ? "block" : "none";
+      document.getElementById("loginBox").style.display =
+        document.getElementById("loginBox").style.display === "none" ? "block" : "none";
+    }
+
+    function register(){
+      let u = document.getElementById("regUser").value.trim();
+      let p = document.getElementById("regPass").value.trim();
+      if(!u || !p){
+        document.getElementById("regError").innerText = "All fields required!";
+        return;
+      }
+      if(localStorage.getItem(u)){
+        document.getElementById("regError").innerText = "User already exists!";
+        return;
+      }
+      localStorage.setItem(u, p);
+      alert("Registration successful!");
+      toggleBox();
+    }
+
+    function login(){
+      let u = document.getElementById("loginUser").value.trim();
+      let p = document.getElementById("loginPass").value.trim();
+      if(localStorage.getItem(u) && localStorage.getItem(u) === p){
+        localStorage.setItem("activeUser", u);
+        window.location.href = "budget.html"; // go to budget page
+      } else {
+        document.getElementById("loginError").innerText = "Invalid credentials!";
+      }
+    }
+  </script>
+</body>
+</html>

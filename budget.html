@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background:url('https://st.depositphotos.com/2103661/2223/i/450/depositphotos_22236029-stock-photo-calculator-empty-lined-paper-money.jpg');
+      min-height: 100vh;
+      display: flex;
+      justify-content: right;
+      align-items: flex-start;
+      padding-top: 40px;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    .container {
+      width: 700px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    h2 { text-align:center; color:#333; margin-bottom: 20px; }
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+    .box {
+      flex: 1;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      background: #2575fc;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background:#6a11cb; }
+    .summary {
+      background: #f8f9ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .income { color: green; font-weight: bold; }
+    .expense { color: red; font-weight: bold; }
+    .balance { color: #333; font-weight: bold; }
+    .list {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fafafa;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .list h3 { margin-top: 0; color:#444; }
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+    .entry span:first-child { font-weight: bold; }
+    .entry.income span:last-child { color: green; }
+    .entry.expense span:last-child { color: red; }
+    .clear-btn {
+      margin-top: 15px;
+      background: #ff4d4d;
+    }
+    .clear-btn:hover {
+      background: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Budget Calculator</h2>
+    
+    <!-- Income & Expense Side by Side -->
+    <div class="row">
+      <!-- Income Box -->
+      <div class="box">
+        <h3>Add Income</h3>
+        <input type="text" id="incomeType" placeholder="Income Type">
+        <input type="number" id="incomeAmount" placeholder="Amount">
+        <button onclick="addIncome()">Add Income</button>
+      </div>
+
+      <!-- Expense Box -->
+      <div class="box">
+        <h3>Add Expense</h3>
+        <input type="text" id="expenseType" placeholder="Expense Type">
+        <input type="number" id="expenseAmount" placeholder="Amount">
+        <button onclick="addExpense()">Add Expense</button>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+      <p>Total Income: <span class="income" id="totalIncome">0</span></p>
+      <p>Total Expenses: <span class="expense" id="totalExpense">0</span></p>
+      <p>Balance: <span class="balance" id="balance">0</span></p>
+      <button class="clear-btn" onclick="clearAll()">Clear All</button>
+    </div>
+
+    <!-- Transaction List -->
+    <div class="list">
+      <h3>All Transactions</h3>
+      <div id="transactionList"></div>
+    </div>
+  </div>
+
+  <script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    function addIncome(){
+      let type = document.getElementById("incomeType").value.trim();
+      let amt = parseFloat(document.getElementById("incomeAmount").value);
+      if(!type || isNaN(amt) || amt<=0){ alert("Enter valid income!"); return; }
+      totalIncome += amt;
+      updateSummary();
+      addTransaction(type, amt, "income");
+      document.getElementById("incomeType").value="";
+      document.getElementById("incomeAmount").value="";
+    }
+
+    function addExpense(){
+      let type = document.getElementById("expenseType").value.trim();
+      let amt = parseFloat(document.getElementById("expenseAmount").value);
+      if(!type || isNaN(amt) || amt<=0){ alert("Enter valid expense!"); return; }
+      totalExpense += amt;
+      updateSummary();
+      addTransaction(type, amt, "expense");
+      document.getElementById("expenseType").value="";
+      document.getElementById("expenseAmount").value="";
+    }
+
+    function updateSummary(){
+      document.getElementById("totalIncome").innerText = totalIncome;
+      document.getElementById("totalExpense").innerText = totalExpense;
+      document.getElementById("balance").innerText = totalIncome - totalExpense;
+    }
+
+    function addTransaction(type, amt, category){
+      let list = document.getElementById("transactionList");
+      let div = document.createElement("div");
+      div.className = `entry ${category}`;
+      div.innerHTML = `<span>${type}</span> <span>${amt}</span>`;
+      list.appendChild(div);
+    }
+
+    function clearAll(){
+      totalIncome = 0;
+      totalExpense = 0;
+      updateSummary();
+      document.getElementById("transactionList").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
